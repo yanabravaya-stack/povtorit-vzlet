@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Повторить взлёт — книга Юлии Щедровой</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Raleway:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Raleway', sans-serif; background: #0a0a0a; color: #f5f0e8; font-size: 16px; }
+        /* Global readable size bump */
+        p { font-size: 1rem; }
+        .text-xs { font-size: 0.85rem !important; }
+        .text-sm { font-size: 0.95rem !important; }
+        .text-base { font-size: 1.05rem !important; }
+        .text-lg { font-size: 1.2rem !important; }
+        /* Chapter cards (Содержание tab) — larger text */
+        #t2 h3 { font-size: 1.55rem !important; }
+        #t2 p { font-size: 1.15rem !important; line-height: 1.65; }
+        #t2 .text-5xl { font-size: 3.75rem !important; }
+        #t2 span.text-\[10px\] { font-size: 11px !important; }
+        /* Pain section — harmonized */
+        #pain .pain-text { font-size: clamp(1.25rem, 2.6vw, 1.9rem) !important; line-height: 1.4 !important; font-weight: 300 !important; }
+        #pain .pain-num { font-size: 1rem !important; min-width: 36px !important; }
+        #pain .group { padding-top: 1.75rem !important; padding-bottom: 1.75rem !important; }
+        /* H2 harmony — section titles */
+        section h2.sf { font-size: clamp(1.8rem, 3.8vw, 3rem) !important; line-height: 1.15 !important; }
+        /* Hero H1 — keep impactful */
+        section h1.sf { font-size: clamp(3.5rem, 9vw, 7rem) !important; }
+        /* Pain section H2 — slightly bigger */
+        #pain h2.sf { font-size: clamp(2rem, 4.5vw, 3.5rem) !important; }
+        /* Section eyebrow labels (Трансформация, Документальные хроники, Социальные доказательства, etc) */
+        .section-eyebrow,
+        section span.text-\[10px\].uppercase.tracking-\[0\.3em\] {
+            font-size: 14px !important;
+            letter-spacing: 0.25em !important;
+        }
+        /* Nav menu — bigger */
+        nav .nav-link {
+            font-size: 13px !important;
+            letter-spacing: 0.2em !important;
+        }
+        /* Before/After "БЫЛО" / "СТАЛО" labels */
+        .before-after-label {
+            font-size: 14px !important;
+            letter-spacing: 0.3em !important;
+        }
+        /* Before/After items — clearer */
+        .ba-item {
+            font-size: 1.4rem !important;
+        }
+        @media (min-width: 768px) {
+            .ba-item { font-size: 1.7rem !important; }
+        }
+        /* Reviews — no italic */
+        .review-text { font-style: normal !important; font-weight: 300; }
+        .sf { font-family: 'Cormorant Garamond', serif; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #c9a84c; border-radius: 3px; }
+        .hero-lines {
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.03) 79px, rgba(201,168,76,0.03) 80px);
+        }
+        @keyframes wingFlutter {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+        .wing-float { animation: wingFlutter 4s ease-in-out infinite; }
+        @keyframes waveMotion { 0% { height: 4px; } 100% { height: 26px; } }
+        .gold { color: #c9a84c; }
+        .gold-border { border-color: #c9a84c; }
+        /* Tab styles */
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active { background: #c9a84c !important; color: #0a0a0a !important; border-color: #c9a84c !important; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-[#c9a84c] selection:text-black">
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollBar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#c9a84c] to-[#e8cc7a] z-50" style="width:0%"></div>
+
+<!-- TOAST -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 max-w-xs bg-[#111118] border border-[#c9a84c]/30 p-4 shadow-2xl transform translate-y-20 opacity-0 transition-all duration-500 pointer-events-none">
+    <div class="flex items-center gap-3">
+        <div class="w-2 h-2 rounded-full bg-[#c9a84c] animate-ping flex-shrink-0"></div>
+        <p id="toastText" class="text-xs tracking-wide text-[#f5f0e8]/90"></p>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0a]/92 backdrop-blur-xl border-b border-[#c9a84c]/10 px-4 md:px-12 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+        <div class="flex flex-col">
+            <a href="#" class="sf text-xl md:text-2xl italic font-semibold text-[#c9a84c] hover:text-[#e8cc7a] transition-colors leading-tight">Юлия Щедрова</a>
+            <span class="hidden lg:block text-[9px] text-[#8a8070] tracking-wide max-w-xs leading-tight mt-0.5 font-light">Журналистка получает персональные задания от миллиардеров — Игоря Рыбакова, Оскара Хартманна, Михаила Гребенюка — и выполняет их буквально.</span>
+        </div>
+        <div class="hidden lg:flex items-center gap-7 uppercase tracking-widest text-[#f5f0e8]/55 font-medium">
+            <a href="#pain" class="nav-link hover:text-[#c9a84c] transition-colors">О книге</a>
+            <a href="#story" class="nav-link hover:text-[#c9a84c] transition-colors">История</a>
+            <a href="#inside" class="nav-link hover:text-[#c9a84c] transition-colors">Содержание</a>
+            <a href="#author" class="nav-link hover:text-[#c9a84c] transition-colors">Об авторе</a>
+        </div>
+    </div>
+    <a href="#buy" class="text-[11px] uppercase font-bold tracking-widest text-[#c9a84c] border border-[#c9a84c]/40 hover:border-[#c9a84c] hover:bg-[#c9a84c] hover:text-black py-2.5 px-5 transition-all duration-300">Купить книгу</a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 md:px-8 overflow-hidden">
+    <div class="hero-lines absolute inset-0 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_60%,rgba(201,168,76,0.07)_0%,transparent_60%),radial-gradient(ellipse_at_80%_20%,rgba(201,168,76,0.05)_0%,transparent_50%)] pointer-events-none"></div>
+
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 mx-auto">
+        <!-- Text -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+            <div class="inline-block border border-[#c9a84c]/30 bg-[#c9a84c]/5 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#c9a84c]">
+                Книга-эксперимент · 12 заданий от миллиардеров
+            </div>
+            <h1 class="sf text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-tight text-[#f5f0e8] leading-[0.9]">
+                Повторить<br><span class="italic text-[#c9a84c]">взлёт</span>
+            </h1>
+            <p class="sf text-[#f5f0e8]/80 max-w-2xl mx-auto lg:mx-0 font-light leading-snug" style="font-size: clamp(1.5rem, 3vw, 2.4rem) !important;">
+                12 экспериментов над собой, когда деньги есть только на метро, а силы — на диван
+            </p>
+            <div class="border-l-2 border-[#c9a84c]/60 pl-5 max-w-xl mx-auto lg:mx-0">
+                <p class="text-[#f5f0e8]/70 font-light leading-relaxed" style="font-size: clamp(1rem, 1.4vw, 1.2rem) !important;">
+                    Журналистка получает персональные задания от миллиардеров — Игоря Рыбакова, Оскара Хартманна, Михаила Гребенюка — и выполняет их буквально.
+                </p>
+            </div>
+            <p class="text-xs uppercase tracking-[0.2em] text-[#8a8070] pt-3">
+                Юлия Щедрова <span class="text-[#c9a84c]/30 mx-2">•</span> журналист, психолог, МГУ
+            </p>
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <a href="#buy" class="w-full sm:w-auto text-center bg-[#c9a84c] text-black text-xs uppercase font-bold tracking-widest py-4 px-10 hover:bg-[#e8cc7a] transition-all duration-300 hover:-translate-y-0.5 shadow-xl">
+                    Начать свой взлёт
+                </a>
+                <button onclick="openExcerpt()" class="w-full sm:w-auto text-center bg-transparent text-[#f5f0e8] border border-[#f5f0e8]/20 text-xs uppercase font-medium tracking-widest py-4 px-8 hover:border-[#c9a84c] hover:text-[#c9a84c] transition-all duration-300 cursor-pointer">
+                    Читать отрывок бесплатно
+                </button>
+            </div>
+        </div>
+
+        <!-- Book visual -->
+        <div class="lg:col-span-5 flex justify-center relative">
+            <div class="relative group cursor-pointer" onclick="openExcerpt()">
+                <div class="absolute inset-0 bg-[#c9a84c]/10 blur-3xl rounded-full opacity-60 group-hover:opacity-90 transition-all duration-500"></div>
+                <div class="relative w-60 h-88 bg-gradient-to-br from-[#1c1c24] to-[#0a0a0a] border-2 border-[#c9a84c]/40 shadow-[15px_25px_50px_rgba(0,0,0,0.8)] group-hover:-translate-y-2 transition-all duration-500 p-6 flex flex-col justify-between overflow-hidden" style="height:22rem;">
+                    <div class="absolute top-0 left-0 w-3 h-full bg-black/40 border-r border-[#c9a84c]/20"></div>
+                    <div class="text-right"><span class="tracking-widest text-[#c9a84c] font-mono uppercase font-bold" style="font-size:9px !important;">500 000+ читателей Metro</span></div>
+                    <div class="space-y-2 z-10">
+                        <p class="text-[10px] tracking-[0.2em] font-bold text-[#c9a84c] uppercase">Юлия Щедрова</p>
+                        <h3 class="sf text-4xl font-light text-[#f5f0e8] leading-tight">Повторить<br><span class="italic text-[#c9a84c]">взлёт</span></h3>
+                        <div class="h-[1px] w-10 bg-[#c9a84c]/40 my-3"></div>
+                        <p class="text-[11px] text-[#f5f0e8]/50 leading-relaxed">12 практических вызовов от топ-миллиардеров для тех, кто оказался в тупике.</p>
+                    </div>
+                    <div class="border-t border-[#c9a84c]/10 pt-3"><span class="text-xs text-[#c9a84c]">📖</span></div>
+                    <div class="absolute bottom-0 right-0 w-28 h-28 bg-[linear-gradient(135deg,transparent_40%,rgba(201,168,76,0.12))] pointer-events-none"></div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-[#c9a84c] text-black font-bold text-[9px] tracking-widest uppercase py-2 px-3 shadow-lg transform rotate-6 animate-bounce">Читать отрывок</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-[9px] uppercase tracking-widest text-[#8a8070]">Листать вниз</span>
+        <div class="w-[1px] h-10 bg-gradient-to-b from-[#c9a84c] to-transparent animate-pulse"></div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     ЗОНА 1: БОЛЬ И УЗНАВАНИЕ
+════════════════════════════════════════ -->
+
+<!-- БОЛИ -->
+<section id="pain" class="bg-[#111118] py-24 px-4 md:px-8 relative scroll-mt-16">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/40 to-transparent"></div>
+    <div class="max-w-3xl mx-auto space-y-12">
+        <div class="text-center space-y-2">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c]">Критический самоанализ</span>
+            <h2 class="sf font-light text-[#f5f0e8]" style="font-size: clamp(1.5rem, 3vw, 2.5rem) !important;">Знакомо ли вам это?</h2>
+        </div>
+        <div class="divide-y divide-[#c9a84c]/10 border-t border-b border-[#c9a84c]/10">
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">01</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Снаружи всё нормально — <span class="italic text-[#c9a84c]">внутри катастрофа</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">02</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Кажется, будто вся прошлая жизнь была попыткой <span class="italic text-[#c9a84c]">соответствовать чужим ожиданиям</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">03</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Бизнес закрыт. Отношения рухнули. Дети выросли. И ты больше не понимаешь, <span class="italic text-[#c9a84c]">кто ты теперь</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">04</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Ты не знаешь, <span class="italic text-[#c9a84c]">ради чего просыпаться по утрам</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">05</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Ты больше не мечтаешь — <span class="italic text-[#c9a84c]">просто живёшь на автомате</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">06</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">Даже рядом с близкими <span class="italic text-[#c9a84c]">чувствуешь себя одиноко</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+            <div class="group py-10 flex items-start gap-6 hover:bg-[#c9a84c]/5 transition-all px-4 cursor-pointer" onclick="goToQuiz()">
+                <span class="pain-num font-mono text-[#c9a84c] opacity-40 group-hover:opacity-100 transition-opacity pt-2">07</span>
+                <p class="pain-text sf text-[#f5f0e8]/90 group-hover:text-white transition-colors flex-1">И самое страшное — ты боишься, что <span class="italic text-[#c9a84c]">это уже навсегда</span></p>
+                <span class="text-[#c9a84c] opacity-0 group-hover:opacity-100 transition-opacity self-center text-2xl">→</span>
+            </div>
+        </div>
+        <div class="text-center">
+            <p class="sf font-light italic text-[#f5f0e8]/75 leading-tight max-w-3xl mx-auto" style="font-size: clamp(1.2rem, 3vw, 2.5rem) !important;">
+                Иногда старая жизнь рушится, чтобы началась <span class="text-[#c9a84c] not-italic">твоя…</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ДО / ПОСЛЕ -->
+<section class="py-24 px-4 md:px-8 bg-[#0a0a0a] relative">
+    <div class="max-w-4xl mx-auto space-y-12">
+        <div class="text-center space-y-3">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Трансформация</span>
+            <h2 class="sf text-3xl md:text-5xl font-light text-[#f5f0e8]">Эта книга — о переходе</h2>
+            <p class="text-base text-[#f5f0e8]/45 font-light">Из одного состояния — в другое. По-настоящему. Без глянца.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-px bg-[#c9a84c]/20 border border-[#c9a84c]/20">
+            <div class="bg-[#1a1a20] p-8 md:p-10">
+                <h4 class="before-after-label font-bold uppercase text-[#a89878] mb-7">Было</h4>
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Расставание</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Безденежье</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Выгорание</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Страх</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Одиночество</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Измена</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#a89878]/60 flex-shrink-0"></span><span class="ba-item sf text-[#f5f0e8]/70 line-through decoration-[#8a8070]/40">Кризис</span></div>
+                </div>
+            </div>
+            <div class="bg-[#1a1a20] p-8 md:p-10">
+                <h4 class="before-after-label font-bold uppercase text-[#c9a84c] mb-7">Стало</h4>
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Любовь</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Изобилие</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Лёгкость</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Вера</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Близость</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Свобода</span></div>
+                    <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#c9a84c] flex-shrink-0"></span><span class="ba-item sf text-white font-medium">Счастье</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center space-y-10">
+            <p class="sf font-light italic text-[#f5f0e8]/80 leading-tight" style="font-size: clamp(1.3rem, 2.8vw, 2.25rem) !important;">
+                Между этими двумя состояниями — 12 заданий.<br>И одна честная история.
+            </p>
+            <div class="max-w-3xl mx-auto space-y-4">
+                <div class="w-[1px] h-10 bg-gradient-to-b from-transparent to-[#c9a84c]/60 mx-auto"></div>
+                <p class="sf font-light italic text-[#f5f0e8]/85 leading-snug" style="font-size: clamp(1.25rem, 2.5vw, 2rem) !important;">
+                    «Эта книга написана не с вершины успеха.<br>Она написана <span class="text-[#c9a84c] not-italic font-semibold">с самого дна</span> — и именно поэтому ей хочется верить.»
+                </p>
+                <p class="uppercase tracking-widest text-[#8a8070] pt-2" style="font-size: 12px !important;">— Станислав Купцов, шеф-редактор сайта газеты Metro</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════════
+     ЗОНА 2: ИСТОРИЯ И ДОВЕРИЕ
+════════════════════════════════════════ -->
+
+<!-- ЧТО СЛУЧИЛОСЬ -->
+<section id="story" class="py-24 px-4 md:px-8 bg-[#111118] relative scroll-mt-16">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/30 to-transparent"></div>
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 lg:sticky lg:top-24 h-fit space-y-6">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Документальные хроники</span>
+            <h2 class="sf text-4xl md:text-6xl font-light text-[#f5f0e8] leading-tight">Однажды я потеряла<br><span class="italic text-[#c9a84c]">вообще всё.</span></h2>
+            <p class="text-base text-[#f5f0e8]/65 leading-relaxed font-light">Моё дело жизни, которому я посвятила 15 лет, было полностью ликвидировано за 24 часа. Многолетний брак превратился в пепел. Личные сбережения иссякли.</p>
+            <p class="text-base text-[#f5f0e8]/65 leading-relaxed font-light">Я переехала к маме в 21-метровую малогабаритку, где у нас был один старый диван на двоих. Я скрупулёзно разослала 350 профессиональных резюме. Получила ровно одно приглашение на собеседование. И даже его провалила.</p>
+            <div class="p-6 bg-[#c9a84c]/8 border-l-4 border-[#c9a84c] sf text-xl md:text-2xl italic text-[#f5f0e8]/90 leading-relaxed shadow-lg">«Тогда я приняла решение применить навыки журналиста и психолога-практика к собственной катастрофе.»</div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+            <div class="p-6 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all">
+                <div class="text-[#c9a84c] text-xl mb-2">📰</div>
+                <h4 class="sf text-xl font-semibold text-white mb-2">Шаг 1. Устроилась в крупнейшую газету Москвы</h4>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Я пришла в редакцию крупнейшего ежедневного издания Москвы. Без связей. Просто принесла концепт авторской антикризисной рубрики, в котором обещала проводить смелые эксперименты на себе. Редактор рискнула.</p>
+            </div>
+            <div class="p-6 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all">
+                <div class="text-[#c9a84c] text-xl mb-2">💡</div>
+                <h4 class="sf text-xl font-semibold text-white mb-2">Шаг 2. Родилась идея эксперимента</h4>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Я спросила себя: «А что если брать задания у тех, кто знает цену успеху — и выполнять их буквально?» К моему удивлению, крупнейшие бизнес-лидеры страны согласились стать моими менторами.</p>
+            </div>
+            <div class="p-6 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all">
+                <div class="text-[#c9a84c] text-xl mb-2">🔥</div>
+                <h4 class="sf text-xl font-semibold text-white mb-2">Шаг 3. 12 месяцев экстрима и инсайтов</h4>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">12 месяцев. 12 наставников, в том числе из Forbes. 12 психологических вызовов. Оптина пустынь без интернета, милостыня на Арбате, примерки в ЦУМе на миллионы без рубля в кармане, крылья в метро. Провалы были болезненно настоящими. Но и победы тоже.</p>
+            </div>
+            <div class="p-6 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all">
+                <div class="text-[#c9a84c] text-xl mb-2">✍️</div>
+                <h4 class="sf text-xl font-semibold text-white mb-2">Шаг 4. От серии экспериментов — к книге</h4>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Эти тексты каждую неделю читали более полумиллиона москвичей. Для многих они становились опорой — к ним возвращались в моменты, когда было трудно. Теперь они собраны в одну книгу.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- МЕНТОРЫ (НОВЫЙ ФОРМАТ БЕЗ ЦИТАТ) -->
+<section id="mentors" class="py-24 px-4 md:px-8 bg-[#0a0a0a] relative">
+    <div class="max-w-6xl mx-auto space-y-14">
+        <div class="text-center space-y-3">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Экспертный совет</span>
+            <h2 class="sf text-4xl md:text-5xl font-light text-white">Задания ставили <span class="italic text-[#c9a84c]">персонально</span></h2>
+            <p class="text-base text-[#f5f0e8]/55 max-w-2xl mx-auto leading-relaxed">Это не советы из книг и не цитаты для мотивации. Это личные вызовы, которые Юлия получала в самые трудные моменты — от людей, которые сами прошли через падение и знают цену каждому шагу наверх. Каждое задание стало экспериментом. Каждый эксперимент — главой книги.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Кравцов -->
+            <div class="p-8 border border-[#c9a84c]/15 bg-[#111118] hover:border-[#c9a84c]/40 transition-all space-y-3 group">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h4 class="sf text-2xl font-semibold text-[#f5f0e8]">Александр Кравцов</h4>
+                        <p class="text-[11px] uppercase tracking-wider text-[#c9a84c] font-semibold mt-1">Ментор миллиардеров из Forbes</p>
+                    </div>
+                    <span class="text-xs text-amber-400 border border-amber-400/30 px-2 py-0.5 font-mono whitespace-nowrap">#Старт</span>
+                </div>
+                <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">С него всё началось. Именно он в самый тёмный момент сказал Юлии три слова, которые запустили всё: «Найди своего ментора». Этот разговор стал точкой старта эксперимента, без которого не было бы книги.</p>
+            </div>
+            <!-- Рыбаков -->
+            <div class="p-8 border border-[#c9a84c]/15 bg-[#111118] hover:border-[#c9a84c]/40 transition-all space-y-3 group">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h4 class="sf text-2xl font-semibold text-[#f5f0e8]">Игорь Рыбаков</h4>
+                        <p class="text-[11px] uppercase tracking-wider text-[#c9a84c] font-semibold mt-1">Миллиардер Forbes · Технониколь</p>
+                    </div>
+                    <span class="text-xs text-amber-400 border border-amber-400/30 px-2 py-0.5 font-mono">#Forbes</span>
+                </div>
+                <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Он не дал совет — он дал задание на 5 месяцев. Собрать вокруг себя 15 человек, которые уже там, куда ты хочешь. Юлия выполнила его. И поняла кое-что важное о мужчинах, деньгах и о себе — чего не ожидала.</p>
+            </div>
+            <!-- Хартманн -->
+            <div class="p-8 border border-[#c9a84c]/15 bg-[#111118] hover:border-[#c9a84c]/40 transition-all space-y-3 group">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h4 class="sf text-2xl font-semibold text-[#f5f0e8]">Оскар Хартманн</h4>
+                        <p class="text-[11px] uppercase tracking-wider text-[#c9a84c] font-semibold mt-1">Инвестор · 14 компаний-единорогов</p>
+                    </div>
+                </div>
+                <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Немец, воспитанный на Библии. Он убеждён, что путь к деньгам лежит через добрые дела — и это не метафора. Его задание Юлия считает самым близким себе по духу. И именно оно изменило её отношение к людям.</p>
+            </div>
+            <!-- Гребенюк -->
+            <div class="p-8 border border-[#c9a84c]/15 bg-[#111118] hover:border-[#c9a84c]/40 transition-all space-y-3 group">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h4 class="sf text-2xl font-semibold text-[#f5f0e8]">Михаил Гребенюк</h4>
+                        <p class="text-[11px] uppercase tracking-wider text-[#c9a84c] font-semibold mt-1">Предприниматель · отец четырёх детей</p>
+                    </div>
+                </div>
+                <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Дал задание, которое Юлия не смогла выполнить. Совсем. И это стало одной из самых честных глав книги — про то, что не все советы работают, когда ты на нуле. И почему это нормально.</p>
+            </div>
+            <!-- Темченко -->
+            <div class="p-8 border border-[#c9a84c]/15 bg-[#111118] hover:border-[#c9a84c]/40 transition-all space-y-3 group">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h4 class="sf text-2xl font-semibold text-[#f5f0e8]">Максим Темченко</h4>
+                        <p class="text-[11px] uppercase tracking-wider text-[#c9a84c] font-semibold mt-1">PhD психологии и финансов</p>
+                    </div>
+                </div>
+                <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Провёл для Юлии мастер-класс прямо в супермаркете. Они ходили между полками и считали. Результат — 288 000 рублей экономии в год. Это не про жадность. Это про то, как деньги утекают незаметно, и как это исправить.</p>
+            </div>
+            <!-- Монастырь -->
+            <div class="p-8 border border-[#c9a84c]/25 bg-gradient-to-br from-[#c9a84c]/5 to-transparent space-y-4 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#c9a84c]/50 to-transparent"></div>
+                <div class="w-[1px] h-8 bg-gradient-to-b from-[#c9a84c] to-transparent mb-3"></div>
+                <h4 class="sf text-xl font-light text-[#f5f0e8]">И один наставник, к которому идут, когда больше <span class="italic text-[#c9a84c]">не на что опереться</span></h4>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Неделя в Оптиной пустыни. Без телефона, без денег, без планов. Только тишина, молитва и простой труд в огороде.</p>
+                <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Именно там пропал страх бедности. Там появилась идея этой книги. И там стало ясно: жизнь не заканчивается, когда рушится всё — она только начинается.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ПОЧЕМУ ДОВЕРЯТЬ -->
+<section id="author" class="py-24 px-4 md:px-8 bg-[#111118] relative scroll-mt-16">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/25 to-transparent"></div>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Фото -->
+        <div class="lg:col-span-5 text-center space-y-4">
+            <div class="border border-[#c9a84c]/25 p-2 max-w-sm mx-auto bg-black relative overflow-hidden">
+                <img src="https://i.postimg.cc/mrQ8Ystz/yulia.jpg"
+                     alt="Юлия Щедрова — автор книги «Повторить взлёт»"
+                     class="w-full h-auto block object-cover"
+                     style="aspect-ratio: 3/4;"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <!-- Fallback заглушка (показывается только если yulia.jpg не найден) -->
+                <div class="w-full bg-[#0a0a0a] flex-col items-center justify-center gap-4 p-10" style="min-height:370px; display:none;">
+                    <div class="w-24 h-24 rounded-full border-2 border-[#c9a84c]/30 flex items-center justify-center">
+                        <span class="sf text-5xl italic text-[#c9a84c]/50">Ю</span>
+                    </div>
+                    <p class="text-[9px] text-[#8a8070] tracking-wider uppercase text-center leading-relaxed mt-4">
+                        Положите фото в папку сайта<br>
+                        <span class="text-[#c9a84c]/60 normal-case not-italic text-[10px]">под именем yulia.jpg</span>
+                    </p>
+                </div>
+            </div>
+            <div>
+                <h3 class="sf text-2xl font-semibold text-white">Юлия Щедрова</h3>
+                <p class="text-[10px] uppercase tracking-widest text-[#c9a84c]">Журналист · Психолог · Автор</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-[#c9a84c]/15 text-center max-w-sm mx-auto">
+                <div><div class="sf text-3xl text-[#c9a84c] font-light">500К+</div><div class="text-[9px] uppercase text-[#8a8070] tracking-wider">Читателей</div></div>
+                <div><div class="sf text-3xl text-[#c9a84c] font-light">8</div><div class="text-[9px] uppercase text-[#8a8070] tracking-wider">Книг</div></div>
+                <div><div class="sf text-3xl text-[#c9a84c] font-light">МГУ</div><div class="text-[9px] uppercase text-[#8a8070] tracking-wider">2 диплома</div></div>
+            </div>
+        </div>
+        <!-- Текст -->
+        <div class="lg:col-span-7 space-y-6">
+            <h2 class="sf text-3xl md:text-5xl font-light text-white">Почему ей можно <span class="italic text-[#c9a84c]">доверять</span></h2>
+            <p class="text-sm text-[#f5f0e8]/65 leading-relaxed">Ещё недавно у неё было всё, о чём принято мечтать: свой бизнес с 16 сотрудниками, два диплома МГУ, книги, которые вырывают из рук, переполненные залы. Известность. Статус. Ощущение, что знаешь, как надо жить.</p>
+            <p class="text-sm text-[#f5f0e8]/65 leading-relaxed">Потом — за 24 часа — рухнуло всё: Бизнес. Брак. Деньги. Привычное «я».</p>
+            <p class="text-sm text-[#f5f0e8]/65 leading-relaxed">В тот момент она могла сделать то, что делают многие: уйти в себя, в обиду, в алкоголь. Она сделала другое — включила журналиста и психолога. И превратила собственный кризис в живой репортаж.</p>
+            <p class="text-sm text-[#f5f0e8]/65 leading-relaxed">Записи этих месяцев превратились в колонку, которую полмиллиона человек сохраняли как инструкцию по выживанию. А позже — в эту книгу.</p>
+            <p class="text-base text-[#f5f0e8]/75 leading-relaxed border-l-2 border-[#c9a84c]/40 pl-4">Ей можно доверять не потому, что она знает, как избежать кризиса. А потому, что знает, как не сломаться. Каждая глава здесь — не теория, а проверенный маршрут. Проложенный через реальную боль, реальное дно и реальный подъём. Чтобы читатель не шёл вслепую.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     ЗОНА 3: СОДЕРЖАНИЕ И ПОКУПКА
+════════════════════════════════════════ -->
+
+<!-- ЧТО ВНУТРИ КНИГИ — ЕДИНЫЙ БЛОК С ВКЛАДКАМИ -->
+<section id="inside" class="py-24 px-4 md:px-8 bg-[#0a0a0a] relative scroll-mt-16">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/30 to-transparent"></div>
+    <div class="max-w-6xl mx-auto space-y-12">
+        <div class="text-center space-y-3">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Навигация по книге</span>
+            <h2 class="sf text-4xl md:text-6xl font-light text-white">Что внутри книги</h2>
+        </div>
+
+        <!-- Tab buttons -->
+        <p class="text-center text-xs uppercase tracking-widest text-[#8a8070] mb-3">↓ Выберите раздел ↓</p>
+        <div class="flex flex-col md:flex-row flex-wrap gap-3 justify-center">
+            <button onclick="switchTab('t2')" id="btn-t2" class="tab-btn active flex-1 min-w-[200px] py-5 px-6 text-sm uppercase font-bold tracking-widest text-center border-2 cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-xl">
+                Содержание
+            </button>
+            <button onclick="switchTab('t1')" id="btn-t1" class="tab-btn flex-1 min-w-[200px] py-5 px-6 text-sm uppercase font-bold tracking-widest text-center border-2 border-[#c9a84c]/30 bg-[#0a0a0a] text-[#c9a84c] hover:bg-[#c9a84c]/10 hover:border-[#c9a84c] cursor-pointer transition-all hover:-translate-y-0.5">
+                Особенность книги
+            </button>
+            <button onclick="switchTab('t3')" id="btn-t3" class="tab-btn flex-1 min-w-[200px] py-5 px-6 text-sm uppercase font-bold tracking-widest text-center border-2 border-[#c9a84c]/30 bg-[#0a0a0a] text-[#c9a84c] hover:bg-[#c9a84c]/10 hover:border-[#c9a84c] cursor-pointer transition-all hover:-translate-y-0.5">
+                Три уровня заданий
+            </button>
+        </div>
+
+        <!-- Tab panels -->
+        <div id="t1" class="tab-panel space-y-4">
+            <div class="p-6 bg-[#111118] border-l-2 border-[#c9a84c]/40 hover:border-[#c9a84c] transition-all flex gap-4">
+                <div class="text-2xl flex-shrink-0">🛑</div>
+                <div>
+                    <h4 class="sf text-xl text-white font-medium mb-2">Никакого глянца и ретуши неудач</h4>
+                    <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Вы увидите задания, которые автор проваливала — честно, без прикрас, с реальными последствиями: слёзы разочарования, ошибки и жизнь без ретуши.</p>
+                </div>
+            </div>
+            <div class="p-6 bg-[#111118] border-l-2 border-[#c9a84c]/40 hover:border-[#c9a84c] transition-all flex gap-4">
+                <div class="text-2xl flex-shrink-0">🎙️</div>
+                <div>
+                    <h4 class="sf text-xl text-white font-medium mb-2">Полные интервью с миллиардерами</h4>
+                    <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Живые, неотцензурированные диалоги: о депрессиях, страхах, больших деньгах и цене, которую за них платят. То, что они не говорят публично.</p>
+                </div>
+            </div>
+            <div class="p-6 bg-[#111118] border-l-2 border-[#c9a84c]/40 hover:border-[#c9a84c] transition-all flex gap-4">
+                <div class="text-2xl flex-shrink-0">🧠</div>
+                <div>
+                    <h4 class="sf text-xl text-white font-medium mb-2">Комментарии психологов</h4>
+                    <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">В книге эксперименты сопровождаются комментариями психологов, которые объясняют, как новый опыт влияет на мышление, самооценку и привычные жизненные сценарии.</p>
+                </div>
+            </div>
+            <div class="p-6 bg-[#111118] border-l-2 border-[#c9a84c]/40 hover:border-[#c9a84c] transition-all flex gap-4">
+                <div class="text-2xl flex-shrink-0">❤️</div>
+                <div>
+                    <h4 class="sf text-xl text-white font-medium mb-2">История, в которой узнаёшь себя</h4>
+                    <p class="text-sm text-[#f5f0e8]/60 leading-relaxed">Разрыв, безденежье, потеря себя, страх одиночества — если хоть одно из этого знакомо, книга написана для вас.</p>
+                </div>
+            </div>
+            <!-- Уникальность -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#c9a84c]/10 border border-[#c9a84c]/10 mt-6">
+                <div class="bg-[#111118] p-7 space-y-3 hover:bg-[#c9a84c]/5 transition-all">
+                    <div class="sf text-4xl font-light text-[#c9a84c]/30">01</div>
+                    <h4 class="sf text-lg font-semibold text-white">Реальные миллиардеры</h4>
+                    <p class="text-xs text-[#f5f0e8]/45">В основе книги — реальные задания, которые бизнес-лидеры, в том числе из Forbes, давали журналистке Юлии Щедровой.</p>
+                </div>
+                <div class="bg-[#111118] p-7 space-y-3 hover:bg-[#c9a84c]/5 transition-all">
+                    <div class="sf text-4xl font-light text-[#c9a84c]/30">02</div>
+                    <h4 class="sf text-lg font-semibold text-white">Реальные эксперименты</h4>
+                    <p class="text-xs text-[#f5f0e8]/45">Автор не пересказывает чужой опыт — она сама выполнила каждое задание, иногда через сопротивление и страх, и честно описала провалы и открытия.</p>
+                </div>
+                <div class="bg-[#111118] p-7 space-y-3 hover:bg-[#c9a84c]/5 transition-all">
+                    <div class="sf text-4xl font-light text-[#c9a84c]/30">03</div>
+                    <h4 class="sf text-lg font-semibold text-white">Журналистская честность</h4>
+                    <p class="text-xs text-[#f5f0e8]/45">Никакого глянца и успешного успеха. Только то, что работает на самом деле, когда человек в кризисе.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="t2" class="tab-panel active space-y-8">
+            <div class="space-y-2">
+                <p class="sf text-2xl md:text-3xl font-light text-[#f5f0e8]">12 практических глав, которые меняют парадигму.</p>
+                <p class="text-sm text-[#f5f0e8]/50">В каждой главе — конкретное задание.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#c9a84c]/10 border border-[#c9a84c]/10">
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">01</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Вставай раньше — живи иначе</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Как один час раннего утра изменил структуру дня, финансовые результаты и уверенность в себе.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Александр Колосов</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">02</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Монастырь: неделя без масок</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Трудницей в Оптиной пустыни. Полное исчезновение страха нищеты. Появилась опора, которую невозможно отнять.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Лариса Буткина</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">03</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Добрые дела: миллиардер уверен</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Мандарины, записки, улыбки незнакомцам. Почему отдавать первыми — это стратегия сильных духом.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Оскар Хартманн</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">04</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Милостыня на Арбате</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">2,5 часа с табличкой в руках. Тотальное выжигание страха остаться без копейки денег.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Лариса Буткина</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">05</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Найми удачу на работу</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Задание, которое я физически не смогла выполнить. И почему этот провал стал одним из лучших в книге.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Михаил Гребенюк</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">06</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Секреты умной экономии</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">288 000 рублей чистой экономии в год. Маркетинговые ловушки и как их обойти.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Максим Темченко</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">07</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">ЦУМ: убить внутреннего бомжа</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Примерить люксовый образ за 1.2 млн рублей без рубля в кармане. Работает мощнее любых аффирмаций.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Алекс Индиго</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">08</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Сила окружения</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Как войти в круг людей, которые уже там, где ты хочешь быть. 16 встреч — и понимаешь, что всё возможно.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Игорь Рыбаков</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">09</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Дебаты с успешными мужчинами</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">«Идеальная спутница». Корона, вечернее платье и разбор иллюзий с помощью ИИ.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Наталья Шидловская</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">10</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Перформанс на Патриках</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Кабриолет, белое платье и табличка «Ищу мужа». Страх одиночества — в осознанную смелость.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Виктория Стилист</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">11</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Крылья за спиной в ГУМе и метро</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Ходить по мегаполису с огромными белыми крыльями. Страх чужой оценки испаряется навсегда.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">Лариса Буткина</span>
+                </div>
+                <div class="bg-[#111118] p-7 hover:bg-[#c9a84c]/5 transition-all space-y-3">
+                    <div class="sf text-5xl font-extralight text-[#c9a84c]/18">12</div>
+                    <h3 class="sf text-lg font-medium text-[#f5f0e8]">Найти себя — и перестать искать</h3>
+                    <p class="text-xs text-[#f5f0e8]/45">Провокационный финал: как я вернулась к тому, с чего начинала — и почему это не поражение.</p>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-[#c9a84c]">12 наставников</span>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- t3: Три уровня заданий -->
+        <div id="t3" class="tab-panel space-y-6">
+            <p class="sf text-lg text-[#f5f0e8]/65 font-light leading-relaxed max-w-2xl">В конце книги — дневник экспериментов с заданиями трёх уровней сложности, чтобы можно было сразу применить все знания на практике.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="p-8 bg-[#111118] border-l-2 border-slate-500 space-y-4">
+                    <div class="text-2xl">🟢</div>
+                    <h4 class="sf text-xl text-white font-medium">Лёгкое задание</h4>
+                    <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Для тех, кто истощён и ищет точку опоры. Без стресса, без насилия над собой. Первый маленький шаг.</p>
+                </div>
+                <div class="p-8 bg-[#111118] border-l-2 border-[#c9a84c] space-y-4">
+                    <div class="text-2xl">🟡</div>
+                    <h4 class="sf text-xl text-white font-medium">Средний уровень сложности</h4>
+                    <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Для тех, кто готов к управляемому вызову. Выход из зоны комфорта в безопасном городском формате.</p>
+                </div>
+                <div class="p-8 bg-[#111118] border-l-2 border-rose-500 space-y-4">
+                    <div class="text-2xl">🔴</div>
+                    <h4 class="sf text-xl text-white font-medium">Максимальный вызов</h4>
+                    <p class="text-sm text-[#f5f0e8]/55 leading-relaxed">Для тех, кто готов пересобрать себя заново. Полная трансформация через действие.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ЦИТАТА Metro -->
+<section class="py-20 bg-[#111118] px-4 md:px-8">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+        <p class="sf italic text-[#f5f0e8]/90 leading-snug max-w-3xl mx-auto" style="font-size: clamp(1.1rem, 2.2vw, 1.85rem) !important;">
+            «Честная книга о деньгах, кризисе и себе. Не поучает, а <span class="text-[#c9a84c] not-italic font-normal">исследует</span>. Автор ищет выход вместе с тобой.»
+        </p>
+        <p class="uppercase tracking-widest text-[#c9a84c] font-bold" style="font-size: 11px !important;">Читатели рубрики в газете Metro · 500 000+ человек</p>
+    </div>
+</section>
+
+<!-- ОТЗЫВЫ ЧИТАТЕЛЕЙ -->
+<section class="py-24 px-4 md:px-8 bg-[#111118] relative">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/25 to-transparent"></div>
+    <div class="max-w-5xl mx-auto space-y-12">
+        <div class="text-center space-y-2">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Социальные доказательства</span>
+            <h2 class="sf text-3xl md:text-4xl font-light text-[#f5f0e8]">Отзывы читателей</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Когда рухнуло всё: бизнес и брак»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">Именно эти материалы помогли мне не сломаться после закрытия бизнеса и развода — одновременно. Книга стала разговором с подругой, которая не даёт советов, а понимает.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Наталья К., 41 год, предприниматель</p>
+            </div>
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Впервые за три года разрешила себе заплакать»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">Три года я жила на автопилоте — работа, дом, снова работа. Вроде всё нормально, а внутри — пустота. Прочитала главу про монастырь и впервые за долгое время заплакала — и это было облегчением. Книга дала мне разрешение остановиться.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Анна Р., 34 года, менеджер</p>
+            </div>
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Мать? Бывшая жена? Кто я без этого?»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">Когда муж ушёл, я перестала понимать, кто я вообще такая. Мать? Бывшая жена? Кто же? И книга не надела на меня новую маску. Она помогла мне вспомнить: моя ценность — не только в моих отношениях. Моя ценность — во мне самой.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Светлана М., 38 лет, фрилансер</p>
+            </div>
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«18 000 рублей за месяц тишины»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">У меня не было денег даже на проездной. Я прочитала главу про экономию и за месяц сэкономила 18 000 рублей — просто перестала покупать по привычке. Впервые за два года я почувствовала, что хоть что-то могу контролировать.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Марина Е., 29 лет, домохозяйка</p>
+            </div>
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Мне 51. Не поздно. Совсем не поздно»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">Я думала, что уже поздно что-то менять. Дети выросли, муж живёт своей жизнью, а я — своей привычкой. Эта книга — первое за много лет, что заставило меня честно спросить себя: а чего хочу я? Не поздно. Совсем не поздно.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Ирина В., 51 год, педагог</p>
+            </div>
+            <div class="p-7 bg-[#0a0a0a] border border-[#c9a84c]/12 hover:border-[#c9a84c]/30 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Я расправила крылья в 55»</h4>
+                <p class="sf text-lg font-light text-[#f5f0e8]/85 leading-relaxed review-text">Мне 55 лет, я боялась физической слабости и одиночества. Книга показала: не нужно бороться со страхом, нужно идти ему навстречу. Ваша история о крыльях — это история о смелости. Я расправила крылья и теперь живу по-другому.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Светлана, Москва</p>
+            </div>
+            <div class="md:col-span-2 p-7 bg-[#0a0a0a] border border-[#c9a84c]/20 hover:border-[#c9a84c]/40 transition-all space-y-3">
+                <h4 class="sf text-xl md:text-2xl text-[#c9a84c] font-medium italic leading-snug">«Я нашла себя — и тогда нашла его»</h4>
+                <p class="sf text-lg md:text-xl font-light text-[#f5f0e8]/85 leading-relaxed review-text">Я ходила в ЦУМ, примеряла дорогие платья, искала мужа в «Рыбаков-тауэр». Думала, что богатый партнёр изменит мою жизнь. Но ваша книга показала: сначала нужно найти себя. На это потребовалось время. Но когда я нашла себя, появился человек, который видит меня, а не мою роль в отношениях. Теперь я по-настоящему счастлива.</p>
+                <p class="text-[11px] text-[#c9a84c] font-semibold tracking-wide pt-2">— Александра, 38 лет</p>
+            </div>
+        </div>
+
+        <!-- CTA after reviews -->
+        <div class="text-center pt-4">
+            <a href="#buy" class="inline-block bg-[#c9a84c] text-black text-xs uppercase font-bold tracking-widest py-4 px-12 hover:bg-[#e8cc7a] transition-all hover:-translate-y-0.5 shadow-xl">
+                Повторить опыт
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ФИНАЛЬНЫЙ ТРИГГЕР -->
+<section class="py-24 px-4 md:px-8 bg-[#0a0a0a] relative">
+    <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/30 to-transparent"></div>
+    <div class="max-w-3xl mx-auto text-center space-y-8">
+        <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c]">Главный вопрос книги</p>
+        <h2 class="sf font-light text-[#f5f0e8] leading-tight" style="font-size: clamp(1.8rem, 4vw, 3.25rem) !important;">
+            А что, если это не поражение —<br><span class="italic text-[#c9a84c]">а выход из чужой игры?</span>
+        </h2>
+        <p class="sf font-light text-[#f5f0e8]/65 italic leading-snug max-w-3xl mx-auto" style="font-size: clamp(1rem, 2.2vw, 1.75rem) !important;">
+            Иногда жизнь рушится именно для того, чтобы ты наконец начала строить свою.
+        </p>
+        <div class="w-[1px] h-12 bg-gradient-to-b from-[#c9a84c] to-transparent mx-auto"></div>
+        <a href="#buy" class="inline-block bg-[#c9a84c] text-black text-xs uppercase font-bold tracking-widest py-4 px-12 hover:bg-[#e8cc7a] transition-all hover:-translate-y-0.5 shadow-xl">Начать свой взлёт</a>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#c9a84c]/15 to-transparent"></div>
+</section>
+
+<!-- КВИЗ -->
+<section id="quiz" class="py-24 px-4 md:px-8 bg-black relative scroll-mt-16">
+    <div class="max-w-3xl mx-auto border border-[#c9a84c]/20 bg-[#111118] p-8 md:p-12 relative shadow-2xl">
+        <div class="absolute top-0 left-4 -translate-y-1/2 bg-[#c9a84c] text-black px-3 py-1 text-[9px] uppercase font-bold tracking-widest">Интерактивный навигатор</div>
+        <div id="quizForm">
+            <div class="flex justify-between items-center text-[10px] uppercase tracking-widest text-[#8a8070] mb-3">
+                <span>Подберите ваше задание</span>
+                <span id="stepNum">Шаг 1 из 2</span>
+            </div>
+            <div class="w-full h-[2px] bg-white/10 mb-8">
+                <div id="quizBar" class="h-full bg-[#c9a84c] transition-all duration-300" style="width:50%"></div>
+            </div>
+            <!-- Step 1: choose category -->
+            <div id="s1" class="space-y-5">
+                <h3 class="sf text-2xl md:text-3xl text-white font-light">Что сейчас отнимает у тебя больше всего жизненных сил?</h3>
+                <div class="space-y-3">
+                    <button onclick="qPickCategory('finance')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">А. <span class="text-[#c9a84c] font-semibold">Финансовый кризис</span> — доходы упали, деньги заканчиваются, страх нищеты</button>
+                    <button onclick="qPickCategory('burnout')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">Б. <span class="text-[#c9a84c] font-semibold">Выгорание</span> — нет сил, нет смысла, жизнь на автомате</button>
+                    <button onclick="qPickCategory('lost')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">В. <span class="text-[#c9a84c] font-semibold">Потеря ориентиров</span> — не понимаю, кто я и ради чего живу</button>
+                    <button onclick="qPickCategory('lonely')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">Г. <span class="text-[#c9a84c] font-semibold">Одиночество</span> — даже среди близких чувствую себя невидимой</button>
+                </div>
+            </div>
+            <!-- Step 2: readiness level -->
+            <div id="s2" class="space-y-5 hidden">
+                <button onclick="qBack()" class="text-[10px] text-[#8a8070] uppercase tracking-widest hover:text-[#c9a84c] cursor-pointer mb-2">← Назад</button>
+                <h3 class="sf text-2xl md:text-3xl text-white font-light">Какой уровень готовности к переменам?</h3>
+                <div class="space-y-3">
+                    <button onclick="qPickReadiness('soft')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">А. <span class="text-[#c9a84c] font-semibold">Мягкий</span> — я истощена, нужны бережные шаги без жёсткого стресса</button>
+                    <button onclick="qPickReadiness('medium')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">Б. <span class="text-[#c9a84c] font-semibold">Средний</span> — готова выйти из зоны комфорта в разумных рамках</button>
+                    <button onclick="qPickReadiness('max')" class="w-full text-left p-5 bg-black/40 border border-white/10 hover:border-[#c9a84c] hover:bg-[#c9a84c]/5 transition-all text-[#f5f0e8]/80 cursor-pointer sf text-xl">В. <span class="text-[#c9a84c] font-semibold">Максимальный</span> — хочу пересобрать себя заново, полностью</button>
+                </div>
+            </div>
+        </div>
+        <!-- Results -->
+        <div id="quizResult" class="hidden space-y-6 text-center">
+            <div class="w-14 h-14 bg-[#c9a84c]/15 rounded-full flex items-center justify-center mx-auto text-[#c9a84c] text-xl">✦</div>
+            <h3 class="sf text-3xl text-[#c9a84c] italic">Ваш персональный фокус</h3>
+
+            <!-- Selected category + readiness -->
+            <div class="p-6 bg-[#c9a84c]/8 border-l-4 border-[#c9a84c] text-left space-y-2">
+                <p class="text-sm text-[#f5f0e8]/80">• Главная боль: <span id="rCategory" class="text-white font-semibold"></span></p>
+                <p class="text-sm text-[#f5f0e8]/80">• Готовность: <span id="rReadiness" class="text-white font-semibold"></span></p>
+            </div>
+
+            <!-- Recommended chapters -->
+            <div class="p-6 bg-black/50 border border-[#c9a84c]/25 text-left space-y-4">
+                <p class="text-[10px] uppercase tracking-widest text-[#8a8070] font-bold">Главы, которые помогут вам в первую очередь:</p>
+                <div id="rChapters" class="space-y-3"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+                <a href="#inside" class="border border-[#c9a84c] text-[#c9a84c] text-xs uppercase font-bold tracking-widest py-3 px-6 hover:bg-[#c9a84c] hover:text-black transition-all">Смотреть все 12 глав</a>
+                <a href="#buy" class="bg-[#c9a84c] text-black text-xs uppercase font-bold tracking-widest py-3 px-8 hover:bg-[#e8cc7a] transition-all">Начать свой взлёт</a>
+            </div>
+            <button onclick="qReset()" class="text-[10px] text-[#8a8070] underline hover:text-[#c9a84c] tracking-widest uppercase cursor-pointer">Пройти тест заново</button>
+        </div>
+    </div>
+</section>
+
+<!-- БЛОК ЗАКАЗА -->
+<section id="buy" class="py-24 px-4 md:px-8 bg-black relative scroll-mt-16">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,168,76,0.04)_0%,transparent_70%)] pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto relative z-10">
+        <div class="text-center space-y-2 mb-12">
+            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-[#c9a84c] block">Оформление заказа</span>
+            <h2 class="sf text-4xl md:text-7xl font-light text-white">Твой взлёт <span class="italic text-[#c9a84c]">начинается здесь</span></h2>
+            <p class="text-xs text-[#8a8070] max-w-sm mx-auto">Доставка по всей территории России и СНГ.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Форматы -->
+            <div class="lg:col-span-7 space-y-4">
+                <h4 class="text-xs uppercase tracking-widest text-[#8a8070] font-bold">Шаг 1: Выберите формат</h4>
+                <label class="block p-5 bg-[#111118] border border-[#c9a84c]/25 hover:border-[#c9a84c] transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <input type="radio" name="fmt" value="digital" onchange="updateFmt('digital',790)" class="accent-[#c9a84c] w-4 h-4">
+                            <div><span class="sf text-lg font-medium text-white block">Электронная версия</span><span class="text-sm text-[#8a8070]">Мгновенно на почту</span></div>
+                        </div>
+                        <span class="sf text-xl text-[#c9a84c] font-bold whitespace-nowrap">790 ₽</span>
+                    </div>
+                    <p class="mt-3 ml-8 text-sm italic text-[#c9a84c]/70 sf">Дешевле, чем один сеанс у психолога. Глубже, чем просто книга.</p>
+                </label>
+                <label class="block p-5 bg-[#111118] border border-[#c9a84c]/15 hover:border-[#c9a84c] transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <input type="radio" name="fmt" value="audio" onchange="updateFmt('audio',990)" class="accent-[#c9a84c] w-4 h-4">
+                            <div><span class="sf text-lg font-medium text-white block">Аудиокнига</span></div>
+                        </div>
+                        <span class="sf text-xl text-[#c9a84c] font-bold whitespace-nowrap">990 ₽</span>
+                    </div>
+                    <p class="mt-3 ml-8 text-sm italic text-[#c9a84c]/70 sf">Когда нет сил даже читать.</p>
+                </label>
+                <label class="block p-5 bg-[#111118]/90 border-2 border-[#c9a84c] transition-all cursor-pointer flex items-center justify-between relative">
+                    <div class="absolute -top-2.5 left-4 bg-[#c9a84c] text-black text-[8px] uppercase tracking-widest font-black px-2 py-0.5">Популярно</div>
+                    <div class="flex items-center gap-4">
+                        <input type="radio" name="fmt" value="audiodigital" checked onchange="updateFmt('audiodigital',1290)" class="accent-[#c9a84c] w-4 h-4">
+                        <div><span class="sf text-lg font-medium text-white block">Электронная + Аудио</span><span class="text-sm text-[#8a8070]">Два формата — одна цена</span></div>
+                    </div>
+                    <span class="sf text-xl text-[#c9a84c] font-bold">1 290 ₽</span>
+                </label>
+                <label class="block p-5 bg-[#111118] border border-[#c9a84c]/15 hover:border-[#c9a84c] transition-all cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <input type="radio" name="fmt" value="hardcover" onchange="updateFmt('hardcover',1690)" class="accent-[#c9a84c] w-4 h-4">
+                        <div><span class="sf text-lg font-medium text-white block">Печатная книга</span><span class="text-sm text-[#8a8070]">Твёрдый переплет · золотое тиснение</span></div>
+                    </div>
+                    <span class="sf text-xl text-[#c9a84c] font-bold">1 690 ₽</span>
+                </label>
+                <label class="block p-5 bg-[#111118] border border-[#c9a84c]/15 hover:border-[#c9a84c] transition-all cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <input type="radio" name="fmt" value="bundle" onchange="updateFmt('bundle',2490)" class="accent-[#c9a84c] w-4 h-4">
+                        <div><span class="sf text-lg font-medium text-white block">Максимальный комплект</span><span class="text-sm text-[#c9a84c]">Печатная + Аудио + Электронная + Рабочая тетрадь</span></div>
+                    </div>
+                    <span class="sf text-xl text-[#c9a84c] font-bold">2 490 ₽</span>
+                </label>
+                <!-- Аудио плеер -->
+                <div class="p-4 bg-[#111118] border border-[#c9a84c]/15 space-y-3">
+                    <p class="text-[10px] uppercase tracking-widest text-[#8a8070] font-bold">Послушайте фрагмент:</p>
+                    <div class="flex items-center gap-4 bg-black p-3 border border-white/5">
+                        <button id="playBtn" onclick="toggleAudio()" class="w-10 h-10 rounded-full bg-[#c9a84c] flex items-center justify-center text-black text-sm font-bold hover:bg-[#e8cc7a] cursor-pointer">▶</button>
+                        <div class="flex-1">
+                            <div class="flex justify-between text-[10px] text-[#8a8070] mb-1"><span>Глава 2. Встреча со старцем (фрагмент)</span><span id="aTime">0:00 / 2:15</span></div>
+                            <div class="h-6 flex items-center gap-1" id="waveBox">
+                                <div class="w-1 bg-white/15 h-2"></div><div class="w-1 bg-white/15 h-4"></div><div class="w-1 bg-white/15 h-5"></div><div class="w-1 bg-white/15 h-3"></div><div class="w-1 bg-white/15 h-4"></div><div class="w-1 bg-white/15 h-6"></div><div class="w-1 bg-white/15 h-2"></div><div class="w-1 bg-white/15 h-3"></div><div class="w-1 bg-white/15 h-5"></div><div class="w-1 bg-white/15 h-2"></div><div class="w-1 bg-white/15 h-4"></div><div class="w-1 bg-white/15 h-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Форма -->
+            <div class="lg:col-span-5 bg-[#111118] border border-[#c9a84c]/25 p-6 md:p-8 space-y-5">
+                <h4 class="text-xs uppercase tracking-widest text-[#8a8070] font-bold">Шаг 2: Ваши данные</h4>
+                <div class="space-y-3">
+                    <div><label class="block text-[#8a8070] uppercase text-[10px] tracking-wider mb-1">Имя и фамилия</label><input type="text" id="oName" placeholder="Иванка Петрова" class="w-full p-3 bg-black border border-white/10 text-white focus:border-[#c9a84c] focus:outline-none text-sm"></div>
+                    <div><label class="block text-[#8a8070] uppercase text-[10px] tracking-wider mb-1">Email</label><input type="email" id="oEmail" placeholder="you@example.com" class="w-full p-3 bg-black border border-white/10 text-white focus:border-[#c9a84c] focus:outline-none text-sm"></div>
+                    <div><label class="block text-[#8a8070] uppercase text-[10px] tracking-wider mb-1">Телефон</label><input type="tel" id="oPhone" placeholder="+7 (999) 000-00-00" class="w-full p-3 bg-black border border-white/10 text-white focus:border-[#c9a84c] focus:outline-none text-sm"></div>
+                    <div id="addrBlock"><label class="block text-[#8a8070] uppercase text-[10px] tracking-wider mb-1">Адрес / Пункт СДЭК</label><input type="text" id="oAddr" placeholder="Москва, ул. Арбат, д.10, кв.4" class="w-full p-3 bg-black border border-white/10 text-white focus:border-[#c9a84c] focus:outline-none text-sm"></div>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="promo" placeholder="Промокод (VZLET2026)" class="flex-1 p-2 bg-black border border-white/10 text-xs uppercase text-white focus:border-[#c9a84c] focus:outline-none">
+                    <button onclick="applyPromo()" class="bg-[#c9a84c]/15 text-[#c9a84c] text-[10px] uppercase tracking-widest px-4 border border-[#c9a84c]/35 font-bold hover:bg-[#c9a84c] hover:text-black transition-colors cursor-pointer">Применить</button>
+                </div>
+                <p id="promoMsg" class="text-[10px] hidden"></p>
+                <div class="p-4 bg-black border border-white/5 space-y-2 text-xs">
+                    <div class="flex justify-between text-[#8a8070]"><span>Формат:</span><span id="fmtLabel" class="text-white">Электронная + Аудио</span></div>
+                    <div class="flex justify-between text-[#8a8070]"><span>Скидка:</span><span id="discLabel" class="text-emerald-400">0%</span></div>
+                    <hr class="border-white/5">
+                    <div class="flex justify-between items-baseline"><span class="text-xs uppercase font-bold tracking-wider text-[#8a8070]">Итого:</span><span id="priceLabel" class="sf text-3xl font-bold text-[#c9a84c]">1 290 ₽</span></div>
+                </div>
+                <button onclick="checkout()" class="w-full bg-[#c9a84c] text-black text-xs uppercase font-bold tracking-widest py-4 hover:bg-[#e8cc7a] transition-all cursor-pointer shadow-lg">Получить книгу</button>
+                <div class="text-center text-[9px] text-[#8a8070] flex justify-center gap-4"><span>🔒 SSL 256-бит</span><span>💸 Гарантия возврата</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 bg-[#0a0a0a] border-t border-[#c9a84c]/10 text-center space-y-4">
+    <span class="sf text-2xl italic tracking-wide text-[#c9a84c] block">Повторить взлёт</span>
+    <p class="text-xs text-[#8a8070] tracking-widest uppercase">© 2026 Юлия Щедрова · Все права защищены</p>
+    <p class="text-[10px] text-[#8a8070]/45 max-w-md mx-auto px-4">Официальный сайт книги-эксперимента. Любое копирование материалов преследуется в соответствии с законодательством РФ.</p>
+</footer>
+
+<!-- EXCERPT MODAL -->
+<div id="excerptModal" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-[#111118] border border-[#c9a84c]/30 w-full max-w-3xl h-[88vh] flex flex-col shadow-2xl">
+        <button onclick="closeExcerpt()" class="absolute top-4 right-4 md:top-6 md:right-6 text-[#8a8070] hover:text-white text-2xl font-bold cursor-pointer z-10 w-10 h-10 flex items-center justify-center bg-black/50 hover:bg-black/80 transition-all">✕</button>
+        <div class="p-6 bg-black border-b border-[#c9a84c]/10 flex-shrink-0">
+            <span class="text-[9px] font-mono tracking-widest uppercase text-[#c9a84c]">Ознакомительный фрагмент</span>
+        </div>
+        <div class="p-6 md:p-10 overflow-y-auto space-y-6 text-[#f5f0e8]/80 leading-relaxed sf text-lg">
+            <p class="text-[10px] uppercase tracking-widest text-[#c9a84c] font-sans font-bold">Глава 2. Встреча со старцем</p>
+            <p class="first-letter:text-5xl first-letter:font-bold first-letter:text-[#c9a84c] first-letter:mr-3 first-letter:float-left first-letter:leading-none">
+                Уезжая из Оптиной пустыни, я чувствовала, что стала сильнее. Но в душе всё ещё оставался один неразрешённый вопрос — что делать с отношениями, которые, казалось, уже разрушены? Ответ пришёл неожиданно — через встречу, которую я сначала даже не собиралась искать.
+            </p>
+            <p>Перед самым отъездом мне рассказали об отце Серафиме. Старце, которого здесь почитают как видящего. Он редко кого принимает — только если сам почувствует, что должен. Я подошла к нему уже после исповеди, когда он снял священническое облачение и, казалось, был выжат как лимон. Моей подруге он отказал — сказал, что устал. Но когда я тихо сказала, что не на исповедь, а просто поговорить, он вдруг как будто просветлел и жестом пригласил меня сесть рядом.</p>
+            <p>Я рассказала ему всё. О расставании, об одиночестве, о том, как тяжело быть сильной, когда хочется быть любимой. Он выслушал молча, а потом посмотрел на меня с бесконечным спокойствием:</p>
+            <div class="p-5 bg-black/40 border-l-2 border-[#c9a84c] italic text-[#f5f0e8]/90">
+                <p>— Ты не представляешь, сколько красивых и успешных женщин ко мне приходят. Многие из них никогда не выйдут замуж, не родят ребёнка. А тебе Бог дал мужа. И в этом браке появился сын. Значит, на этот брак была воля Божья. Я не вижу причины разводиться.</p>
+            </div>
+            <p>Я ушла от него в растерянности. Мне совсем не хотелось возвращаться к прошлому. Но впервые я почувствовала, что кто-то увидел не только мои обиды и боль — но и возможный путь. Тогда мне, правда, показалось, что это путь назад. Но чем больше я размышляла, тем яснее становилось: речь не столько о возвращении к нему, сколько о возвращении к себе — к своей ценности, без страха и зависимости.</p>
+            <div class="p-6 bg-[#c9a84c]/5 border border-[#c9a84c]/20 text-center space-y-4 font-sans">
+                <div class="w-8 h-[1px] bg-[#c9a84c]/40 mx-auto"></div>
+                <p class="text-sm text-[#f5f0e8]/65">Что произошло дальше — в полной книге.</p>
+                <button onclick="closeExcerpt(); window.location.href='#buy';" class="bg-[#c9a84c] text-black text-[10px] uppercase tracking-widest font-bold py-3 px-8 hover:bg-[#e8cc7a] transition-all cursor-pointer">Начать свой взлёт</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CHALLENGE MODAL (kept for JS compatibility, hidden by default) -->
+<div id="challengeDetailsModal" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4">
+    <div class="bg-[#111118] border-2 border-[#c9a84c] w-full max-w-2xl p-8 shadow-2xl relative">
+        <button onclick="document.getElementById('challengeDetailsModal').classList.add('hidden'); document.getElementById('challengeDetailsModal').classList.remove('flex');" class="absolute top-4 right-4 text-[#8a8070] hover:text-white text-xl font-bold cursor-pointer">✕</button>
+        <p class="sf text-xl text-[#c9a84c] italic">Подробности — в книге</p>
+    </div>
+</div>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('scrollBar').style.width = (window.scrollY / h * 100) + '%';
+});
+
+// Toast
+function showToast(text) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastText').innerText = text;
+    t.classList.remove('translate-y-20','opacity-0','pointer-events-none');
+    t.classList.add('translate-y-0','opacity-100');
+    setTimeout(() => {
+        t.classList.add('translate-y-20','opacity-0','pointer-events-none');
+        t.classList.remove('translate-y-0','opacity-100');
+    }, 4000);
+}
+
+// Auto toasts
+const toasts = ['Мария из СПб только что заказала печатную книгу','Елена из Москвы оформила комплект','Анна из Екатеринбурга применила промокод'];
+let ti = 0;
+setInterval(() => { showToast(toasts[ti % toasts.length]); ti++; }, 15000);
+
+// Go to quiz
+function goToQuiz() { document.getElementById('quiz').scrollIntoView({behavior:'smooth'}); }
+
+// ====== Quiz logic — simple 2-step (category + readiness → chapters) ======
+const simpleQuiz = {
+    finance: {
+        label: 'Финансовый кризис',
+        chapters: {
+            soft: [
+                {n:'06', t:'Секреты умной экономии', m:'Максим Темченко'},
+                {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов'},
+                {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн'}
+            ],
+            medium: [
+                {n:'06', t:'Секреты умной экономии', m:'Максим Темченко'},
+                {n:'05', t:'Найми удачу на работу', m:'Михаил Гребенюк'},
+                {n:'08', t:'Сила окружения', m:'Игорь Рыбаков'}
+            ],
+            max: [
+                {n:'04', t:'Милостыня на Арбате', m:'Лариса Буткина'},
+                {n:'07', t:'ЦУМ: убить внутреннего бомжа', m:'Алекс Индиго'},
+                {n:'05', t:'Найми удачу на работу', m:'Михаил Гребенюк'}
+            ]
+        }
+    },
+    burnout: {
+        label: 'Выгорание',
+        chapters: {
+            soft: [
+                {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов'},
+                {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн'},
+                {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников'}
+            ],
+            medium: [
+                {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина'},
+                {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов'},
+                {n:'08', t:'Сила окружения', m:'Игорь Рыбаков'}
+            ],
+            max: [
+                {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина'},
+                {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина'},
+                {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников'}
+            ]
+        }
+    },
+    lost: {
+        label: 'Потеря ориентиров',
+        chapters: {
+            soft: [
+                {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов'},
+                {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн'},
+                {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников'}
+            ],
+            medium: [
+                {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина'},
+                {n:'08', t:'Сила окружения', m:'Игорь Рыбаков'},
+                {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников'}
+            ],
+            max: [
+                {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина'},
+                {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина'},
+                {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников'}
+            ]
+        }
+    },
+    lonely: {
+        label: 'Одиночество',
+        chapters: {
+            soft: [
+                {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн'},
+                {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина'},
+                {n:'08', t:'Сила окружения', m:'Игорь Рыбаков'}
+            ],
+            medium: [
+                {n:'08', t:'Сила окружения', m:'Игорь Рыбаков'},
+                {n:'09', t:'Дебаты с успешными мужчинами', m:'Наталья Шидловская'},
+                {n:'10', t:'Перформанс на Патриках', m:'Виктория Стилист'}
+            ],
+            max: [
+                {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина'},
+                {n:'10', t:'Перформанс на Патриках', m:'Виктория Стилист'},
+                {n:'04', t:'Милостыня на Арбате', m:'Лариса Буткина'}
+            ]
+        }
+    }
+};
+
+const readinessLabels = {
+    soft: 'Мягкий — бережные шаги',
+    medium: 'Средний — готова к экспериментам',
+    max: 'Максимальный — полная перезагрузка'
+};
+
+let qCategory = null;
+let qReadiness = null;
+
+function qPickCategory(catKey) {
+    qCategory = catKey;
+    document.getElementById('s1').classList.add('hidden');
+    document.getElementById('s2').classList.remove('hidden');
+    document.getElementById('quizBar').style.width = '100%';
+    document.getElementById('stepNum').innerText = 'Шаг 2 из 2';
+}
+
+function qBack() {
+    document.getElementById('s2').classList.add('hidden');
+    document.getElementById('s1').classList.remove('hidden');
+    document.getElementById('quizBar').style.width = '50%';
+    document.getElementById('stepNum').innerText = 'Шаг 1 из 2';
+}
+
+function qPickReadiness(level) {
+    qReadiness = level;
+    const cat = simpleQuiz[qCategory];
+    document.getElementById('rCategory').innerText = cat.label;
+    document.getElementById('rReadiness').innerText = readinessLabels[level];
+
+    const ch = document.getElementById('rChapters');
+    ch.innerHTML = '';
+    cat.chapters[level].forEach(c => {
+        const block = document.createElement('div');
+        block.className = 'p-4 bg-[#0a0a0a] border-l-2 border-[#c9a84c] hover:border-[#e8cc7a] transition-all';
+        block.innerHTML = `
+            <div class="flex items-baseline gap-3 mb-1">
+                <span class="sf text-2xl text-[#c9a84c] font-light">${c.n}</span>
+                <span class="sf text-base md:text-lg text-white font-medium">${c.t}</span>
+            </div>
+            <p class="text-xs uppercase tracking-wider text-[#c9a84c]/70">Ментор: ${c.m}</p>
+        `;
+        ch.appendChild(block);
+    });
+
+    document.getElementById('quizForm').classList.add('hidden');
+    document.getElementById('quizResult').classList.remove('hidden');
+    showToast('Ваш персональный фокус найден!');
+}
+
+function qReset() {
+    qCategory = null;
+    qReadiness = null;
+    document.getElementById('quizResult').classList.add('hidden');
+    document.getElementById('quizForm').classList.remove('hidden');
+    document.getElementById('s1').classList.remove('hidden');
+    document.getElementById('s2').classList.add('hidden');
+    document.getElementById('quizBar').style.width = '50%';
+    document.getElementById('stepNum').innerText = 'Шаг 1 из 2';
+}
+
+// Old multi-pain quiz data (unused, kept for reference)
+const _archivedQuizData = {
+    finance: {
+        icon: '',
+        label: 'Финансовый кризис',
+        title: 'Финансовый кризис',
+        pains: [
+            {
+                title: '«Каждый раз думаю: на автобусе или пешком»',
+                desc: 'Когда знаешь точную стоимость билета, но не знаешь, хватит ли денег до зарплаты.',
+                chapters: [
+                    {n:'06', t:'Секреты умной экономии', m:'Максим Темченко', why:'Освободит деньги без жёсткой экономии — за счёт переосмысления привычных трат'},
+                    {n:'04', t:'Милостыня на Арбате', m:'Лариса Буткина', why:'Снимет внутренний страх «не хватит» — самый мощный блок в финансах'},
+                    {n:'05', t:'Найми удачу на работу', m:'Михаил Гребенюк', why:'Покажет, как открыть новые источники дохода через системные действия'}
+                ]
+            },
+            {
+                title: '«Деньги утекают сквозь пальцы — и я не понимаю, куда»',
+                desc: 'Вроде зарабатываю, но в конце месяца снова пусто. Бюджет есть, а контроля нет.',
+                chapters: [
+                    {n:'06', t:'Секреты умной экономии', m:'Максим Темченко', why:'Покажет реальную картину расходов и научит видеть утечки'},
+                    {n:'08', t:'Сила окружения', m:'Игорь Рыбаков', why:'Окружение формирует уровень трат — изменишь его, изменится и денежная картина'},
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Утренние часы дают ясность — в том числе финансовую'}
+                ]
+            },
+            {
+                title: '«Деньги есть, но они приносят тревогу, а не радость»',
+                desc: 'Можно позволить себе больше, но страшно тратить. Или покупаю, чтобы заглушить тоску, а потом — только усталость.',
+                chapters: [
+                    {n:'07', t:'ЦУМ: убить внутреннего бомжа', m:'Алекс Индиго', why:'Снимет блок «я недостоин» и научит спокойно владеть благополучием'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Вернёт радость от простых вещей — без покупок и потребления'},
+                    {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн', why:'Деньги начинают радовать, когда часть из них идёт на других'}
+                ]
+            },
+            {
+                title: '«Боюсь открыть банковское приложение»',
+                desc: 'Каждое нажатие — как шаг в темноту. Ты уже примерно знаешь, что там, но надеешься на чудо.',
+                chapters: [
+                    {n:'04', t:'Милостыня на Арбате', m:'Лариса Буткина', why:'Самый сильный антидот к страху безденежья — встретиться с ним лицом к лицу'},
+                    {n:'06', t:'Секреты умной экономии', m:'Максим Темченко', why:'Вернёт ощущение контроля над финансами'},
+                    {n:'07', t:'ЦУМ: убить внутреннего бомжа', m:'Алекс Индиго', why:'Перепрошьёт отношение к деньгам — со страха на спокойствие'}
+                ]
+            }
+        ]
+    },
+    burnout: {
+        icon: '',
+        label: 'Выгорание',
+        title: 'Выгорание',
+        pains: [
+            {
+                title: '«Просыпаюсь и уже устал(а)»',
+                desc: 'Сон не восстанавливает. Ты ложишься в надежде отдохнуть, а встаёшь с чувством, что уже пробежал марафон.',
+                chapters: [
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Перестроит ритм дня так, что тело начнёт по-настоящему отдыхать'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Полная перезагрузка — то, чего не хватает измотанному организму'},
+                    {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников', why:'Усталость уходит, когда возвращается смысл'}
+                ]
+            },
+            {
+                title: '«Раздражаюсь на мелочи: звук уведомлений, вопросы коллег»',
+                desc: 'Раньше это было нормально. Теперь каждый звонок — как удар по нервам.',
+                chapters: [
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Тишина и труд возвращают чувствительность к жизни без раздражения'},
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Утренние часы для себя снимают накопленное напряжение'},
+                    {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн', why:'Когда даёшь, мозг переключается с раздражения на благодарность'}
+                ]
+            },
+            {
+                title: '«Сижу перед экраном и не могу сосредоточиться»',
+                desc: 'Читаешь одно и то же письмо три раза. Понимаешь, что буквы знакомые, а смысл ускользает.',
+                chapters: [
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Тихий час с утра возвращает фокус и ясность мышления'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Цифровой детокс — единственное лекарство от рассеянности'},
+                    {n:'08', t:'Сила окружения', m:'Игорь Рыбаков', why:'Сильное окружение возвращает интерес и драйв к работе'}
+                ]
+            },
+            {
+                title: '«Чувствую вину, когда позволяю себе отдыхать»',
+                desc: 'Даже больничный или выходной не приносят покоя. В голове таймер: «Ты теряешь время. Кто-то уже работает».',
+                chapters: [
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Опыт, который снимает чувство вины раз и навсегда'},
+                    {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников', why:'Учит, что отдых — не воровство времени, а условие жизни'},
+                    {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина', why:'Освобождает от внутреннего надзирателя и страха «как я выгляжу»'}
+                ]
+            }
+        ]
+    },
+    lost: {
+        icon: '',
+        label: 'Потеря ориентиров',
+        title: 'Потеря ориентиров',
+        pains: [
+            {
+                title: '«Не понимаю, зачем просыпаюсь по утрам»',
+                desc: 'Раньше были цели, планы, мечты. Теперь — просто день сурка, и ты не помнишь, ради чего всё это.',
+                chapters: [
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Возвращает контакт с собой настоящим — без ролей и обязательств'},
+                    {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников', why:'Глава о том, как смысл рождается изнутри, а не снаружи'},
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Тишина утра — место, где впервые слышишь свои настоящие желания'}
+                ]
+            },
+            {
+                title: '«Не знаю, кто я без привычной роли»',
+                desc: 'Работа, брак, статус — всё ушло. Осталось имя, но за ним пустота. Ты примеряешь новые цели, но ни одна не отзывается.',
+                chapters: [
+                    {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников', why:'Финал книги — именно про сборку себя после потери всех привычных опор'},
+                    {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина', why:'Помогает почувствовать себя за пределами всех привычных ролей'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Снимает все маски и возвращает к ядру личности'}
+                ]
+            },
+            {
+                title: '«То, что раньше приносило радость, теперь безразлично»',
+                desc: 'Хобби, встречи, увлечения — всё кажется пустым. Ты делаешь это по инерции, но не чувствуешь ничего.',
+                chapters: [
+                    {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн', why:'Радость возвращается через действия, направленные не на себя'},
+                    {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина', why:'Свежий, сильный опыт — он буквально возвращает чувства'},
+                    {n:'07', t:'ЦУМ: убить внутреннего бомжа', m:'Алекс Индиго', why:'Эксперимент, который встряхивает и заново включает интерес к жизни'}
+                ]
+            },
+            {
+                title: '«Не могу принять даже простое решение»',
+                desc: 'Что приготовить на ужин? Пойти гулять или остаться дома? Ты тратишь полчаса на выбор, который раньше занимал секунду.',
+                chapters: [
+                    {n:'01', t:'Вставай раньше — живи иначе', m:'Александр Колосов', why:'Возвращает ясность ума и способность к простым решениям'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Простой быт без выбора — лучший способ перезагрузить нервную систему'},
+                    {n:'12', t:'Найти себя — и перестать искать', m:'12 наставников', why:'Когда понимаешь свои ценности, решения становятся очевидными'}
+                ]
+            }
+        ]
+    },
+    lonely: {
+        icon: '',
+        label: 'Одиночество',
+        title: 'Одиночество',
+        pains: [
+            {
+                title: '«Отключаю уведомления, чтобы не притворяться»',
+                desc: 'Отвечать на «как дела?» сил нет. Врать не хочется. Проще исчезнуть, пока не восстановишься. Но тишина только усугубляет ситуацию.',
+                chapters: [
+                    {n:'08', t:'Сила окружения', m:'Игорь Рыбаков', why:'Помогает выйти из изоляции и собрать вокруг себя «своих» людей'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Иногда нужно сначала побыть одному по-настоящему, чтобы захотеть к людям'},
+                    {n:'03', t:'Добрые дела: миллиардер уверен', m:'Оскар Хартманн', why:'Микро-добро снимает желание прятаться и возвращает в общение'}
+                ]
+            },
+            {
+                title: '«Я окружён людьми, но чувствую себя невидимым»',
+                desc: 'На работе, в семье, среди друзей — ты есть, но тебя как будто нет. Никто не замечает, что ты тонешь.',
+                chapters: [
+                    {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина', why:'Возвращает ощущение собственной заметности и силы'},
+                    {n:'09', t:'Дебаты с успешными мужчинами', m:'Наталья Шидловская', why:'Учит проявляться так, чтобы тебя слышали и видели'},
+                    {n:'08', t:'Сила окружения', m:'Игорь Рыбаков', why:'Меняет среду на ту, где тебя действительно увидят'}
+                ]
+            },
+            {
+                title: '«Стыдно признаться, что я не справляюсь»',
+                desc: 'Все думают, что у тебя всё хорошо. И ты поддерживаешь этот образ, хотя внутри — пустота.',
+                chapters: [
+                    {n:'04', t:'Милостыня на Арбате', m:'Лариса Буткина', why:'Самый сильный опыт против стыда — буквально просить у мира помощи'},
+                    {n:'11', t:'Крылья за спиной в ГУМе и метро', m:'Лариса Буткина', why:'Снимает страх «как я выгляжу в чужих глазах»'},
+                    {n:'02', t:'Монастырь: неделя без масок', m:'Лариса Буткина', why:'Возвращает право быть несовершенной'}
+                ]
+            },
+            {
+                title: '«Я развёлся/развелась, и теперь ненавижу вечера»',
+                desc: 'В квартире тихо. Ты включаешь сериал фоном, не потому что интересно, а чтобы не слышать тишину.',
+                chapters: [
+                    {n:'10', t:'Перформанс на Патриках', m:'Виктория Стилист', why:'Прямо про то, как выйти из одиночества после расставания — смело и весело'},
+                    {n:'09', t:'Дебаты с успешными мужчинами', m:'Наталья Шидловская', why:'Возвращает уверенность в общении с противоположным полом'},
+                    {n:'08', t:'Сила окружения', m:'Игорь Рыбаков', why:'Новые встречи — лучшее лекарство от пустых вечеров'}
+                ]
+            }
+        ]
+    }
+};
+
+// Tabs inside section
+function switchTab(id) {
+    ['t1','t2','t3'].forEach(t => {
+        document.getElementById(t).classList.remove('active');
+        document.getElementById('btn-'+t).classList.remove('active');
+    });
+    document.getElementById(id).classList.add('active');
+    document.getElementById('btn-'+id).classList.add('active');
+    // Scroll to tab content
+    setTimeout(() => {
+        const panel = document.getElementById(id);
+        if (panel) panel.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 100);
+}
+
+// Modals
+function openExcerpt() {
+    document.getElementById('excerptModal').classList.remove('hidden');
+    document.getElementById('excerptModal').classList.add('flex');
+}
+function closeExcerpt() {
+    document.getElementById('excerptModal').classList.add('hidden');
+    document.getElementById('excerptModal').classList.remove('flex');
+}
+
+// Checkout
+let curPrice = 1290, curFmt = 'audiodigital', discount = 0;
+const priceMap = { digital:790, audio:990, audiodigital:1290, hardcover:1690, bundle:2490 };
+const fmtNames = { digital:'Электронная версия', audio:'Аудиокнига', audiodigital:'Электронная + Аудио', hardcover:'Печатная книга', bundle:'Максимальный комплект' };
+function updateFmt(fmt, price) {
+    curFmt = fmt; curPrice = price;
+    document.getElementById('fmtLabel').innerText = fmtNames[fmt];
+    document.getElementById('addrBlock').style.display = (fmt === 'digital' || fmt === 'audio' || fmt === 'audiodigital') ? 'none' : '';
+    recalc();
+}
+function applyPromo() {
+    const v = document.getElementById('promo').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    if (v === 'VZLET2026' || v === 'ВЗЛЕТ') {
+        discount = 0.20;
+        msg.innerText = '✓ Скидка 20% применена';
+        msg.className = 'text-[10px] text-emerald-400 block';
+        document.getElementById('discLabel').innerText = '20%';
+        showToast('Промокод активирован! Скидка 20%');
+    } else if (v) {
+        discount = 0;
+        msg.innerText = '✕ Неверный промокод';
+        msg.className = 'text-[10px] text-rose-400 block';
+        document.getElementById('discLabel').innerText = '0%';
+    }
+    recalc();
+}
+function recalc() {
+    const p = Math.round(curPrice * (1 - discount));
+    document.getElementById('priceLabel').innerText = p.toLocaleString('ru') + ' ₽';
+}
+function checkout() {
+    const name = document.getElementById('oName').value.trim();
+    const email = document.getElementById('oEmail').value.trim();
+    const phone = document.getElementById('oPhone').value.trim();
+    if (!name || !email || !phone) { alert('Заполните имя, email и телефон'); return; }
+    showToast('🔒 Инициализация шлюза оплаты...');
+    setTimeout(() => alert(`Спасибо, ${name}!\n\nСсылка на оплату отправлена на ${email}.\n\nВаш взлёт начался!`), 1200);
+}
+
+// Audio simulation
+let playing = false, aTimer = null, aSec = 0;
+function toggleAudio() {
+    const btn = document.getElementById('playBtn');
+    const box = document.getElementById('waveBox');
+    if (!playing) {
+        playing = true; btn.innerText = '⏸';
+        showToast('Воспроизведение фрагмента...');
+        Array.from(box.children).forEach(b => {
+            b.style.animation = `waveMotion ${0.3 + Math.random()*0.7}s ease-in-out infinite alternate`;
+            b.style.background = '#c9a84c';
+        });
+        aTimer = setInterval(() => {
+            aSec++;
+            const m = Math.floor(aSec/60), s = aSec%60;
+            document.getElementById('aTime').innerText = `${m}:${s<10?'0'+s:s} / 2:15`;
+            if (aSec >= 135) { clearInterval(aTimer); resetAudio(); }
+        }, 1000);
+    } else resetAudio();
+}
+function resetAudio() {
+    playing = false; clearInterval(aTimer); aSec = 0;
+    document.getElementById('playBtn').innerText = '▶';
+    document.getElementById('aTime').innerText = '0:00 / 2:15';
+    Array.from(document.getElementById('waveBox').children).forEach(b => {
+        b.style.animation = 'none'; b.style.background = 'rgba(255,255,255,0.15)';
+    });
+}
+</script>
+</body>
+</html>
